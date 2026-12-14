@@ -252,7 +252,7 @@ const [amenitiesError, setAmenitiesError] = useState("");
   useEffect(() => {
     const fetchOverview = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/market/overview`)
+        const response = await fetch(`${API_URL}/market/overview`)
 
         if (!response.ok) {
           throw new Error("Unable to fetch dashboard data");
@@ -397,7 +397,7 @@ useEffect(() => {
     setPriceResult(null);
 
     try {
-      const response = await fetch(`${API_URL}/api/predict/price`, {
+      const response = await fetch(`${API_URL}/predict/price`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
