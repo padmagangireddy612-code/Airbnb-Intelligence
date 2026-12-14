@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException
 # -----------------------------------
 
 router = APIRouter(
-    prefix="/api/market",
+    prefix="/market",
     tags=["Market Intelligence"]
 )
 

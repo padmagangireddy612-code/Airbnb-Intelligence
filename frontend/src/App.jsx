@@ -435,7 +435,7 @@ useEffect(() => {
     setSuperhostResult(null);
 
     try {
-      const response = await fetch(`${API_URL}/api/predict/superhost`, {
+      const response = await fetch(`${API_URL}/predict/superhost`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -522,7 +522,7 @@ const fetchAmenities = async () => {
     };
 
     try {
-      const response = await fetch(`${API_URL}/api/predict/cluster`, {
+      const response = await fetch(`${API_URL}/predict/cluster`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
