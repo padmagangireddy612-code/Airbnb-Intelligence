@@ -1,0 +1,14 @@
+
+**
+!Dockerfile
+!requirements.txt
+
+!api/
+!api/**
+
+!models/
+!models/**
+
+!data/
+!data/processed/
+!data/processed/**

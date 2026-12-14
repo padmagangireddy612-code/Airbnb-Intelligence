@@ -1,0 +1,51 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw datasets
+data/raw/
+
+# MLflow
+mlruns/
+mlflow.db
+*.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+
+# Python test/cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# Large processed datasets
+data/processed/cleaned_reviews_sentiment.csv
+data/processed/cleaned_reviews.csv
+data/processed/cleaned_calendar.csv
