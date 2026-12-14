@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
+const API_URL = "https://airbnb-intelligence.onrender.com";
+
 const menuItems = [
   { id: "overview", label: "Overview" },
   { id: "neighbourhoods", label: "Neighbourhoods" },
@@ -250,7 +252,7 @@ const [amenitiesError, setAmenitiesError] = useState("");
   useEffect(() => {
     const fetchOverview = async () => {
       try {
-        const response = await fetch("/api/market/overview");
+        const response = await fetch(`${API_URL}/api/market/overview`)
 
         if (!response.ok) {
           throw new Error("Unable to fetch dashboard data");
@@ -282,7 +284,7 @@ useEffect(() => {
       setNeighbourhoodError("");
 
       try {
-        const response = await fetch("/api/market/neighbourhoods");
+        const response = await fetch(`${API_URL}/api/market/neighbourhoods`)
 
         if (!response.ok) {
           throw new Error("Unable to load neighbourhood data");
@@ -309,7 +311,7 @@ useEffect(() => {
       setRoomTypeError("");
 
       try {
-        const response = await fetch("/api/market/room-types");
+        const response = await fetch(`${API_URL}/api/market/room-types`);
 
         if (!response.ok) {
           throw new Error("Unable to load room type data");
@@ -336,7 +338,7 @@ useEffect(() => {
       setReviewError("");
 
       try {
-        const response = await fetch("/api/market/reviews");
+        const response = await fetch(`${API_URL}/api/market/reviews`);
 
         if (!response.ok) {
           throw new Error("Unable to load review analysis");
@@ -395,7 +397,7 @@ useEffect(() => {
     setPriceResult(null);
 
     try {
-      const response = await fetch("/api/predict/price", {
+      const response = await fetch(`${API_URL}/api/predict/price`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -433,7 +435,7 @@ useEffect(() => {
     setSuperhostResult(null);
 
     try {
-      const response = await fetch("/api/predict/superhost", {
+      const response = await fetch(`${API_URL}/api/predict/superhost`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -467,7 +469,7 @@ const fetchAmenities = async () => {
   setAmenitiesError("");
 
   try {
-    const response = await fetch("/api/market/amenities");
+    const response = await fetch(`${API_URL}/api/market/amenities`)
 
     if (!response.ok) {
       throw new Error("Failed to load amenities data");
@@ -520,7 +522,7 @@ const fetchAmenities = async () => {
     };
 
     try {
-      const response = await fetch("/api/predict/cluster", {
+      const response = await fetch(`${API_URL}/api/predict/cluster`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
