@@ -7,14 +7,20 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException
 
 
-# Create API router
+# -----------------------------------
+# CREATE API ROUTER
+# -----------------------------------
+
 router = APIRouter(
     prefix="/market",
     tags=["Market Intelligence"]
 )
 
 
-# Project root directory
+# -----------------------------------
+# PROJECT ROOT DIRECTORY
+# -----------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -22,21 +28,33 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # DATASET AND MODEL PATHS
 # -----------------------------------
 
-DATA_PATH = BASE_DIR / "data" / "processed" / "cleaned_listings.csv"
+DATA_PATH = (
+    BASE_DIR / "data" / "processed" / "cleaned_listings.csv"
+)
 
-APRIORI_MODEL_PATH = BASE_DIR / "models" / "airbnb_amenity_apriori.pkl"
+APRIORI_MODEL_PATH = (
+    BASE_DIR / "models" / "airbnb_amenity_apriori.pkl"
+)
 
-REVIEW_NLP_MODEL_PATH = BASE_DIR / "models" / "airbnb_review_nlp.pkl"
+REVIEW_NLP_MODEL_PATH = (
+    BASE_DIR / "models" / "airbnb_review_nlp.pkl"
+)
 
-REVIEW_SENTIMENT_PATH = BASE_DIR / "data" / "processed" / "cleaned_reviews_sentiment.csv"
+SENTIMENT_DISTRIBUTION_PATH = (
+    BASE_DIR / "data" / "processed" / "sentiment_distribution.csv"
+)
 
-SENTIMENT_DISTRIBUTION_PATH = BASE_DIR / "data" / "processed" / "sentiment_distribution.csv"
+REVIEW_TOPICS_PATH = (
+    BASE_DIR / "data" / "processed" / "lda_review_topics.csv"
+)
 
-REVIEW_TOPICS_PATH = BASE_DIR / "data" / "processed" / "lda_review_topics.csv"
+COMMON_WORDS_PATH = (
+    BASE_DIR / "data" / "processed" / "common_review_words.csv"
+)
 
-COMMON_WORDS_PATH = BASE_DIR / "data" / "processed" / "common_review_words.csv"
-
-LISTING_SENTIMENT_PATH = BASE_DIR / "data" / "processed" / "listing_sentiment_summary.csv"
+LISTING_SENTIMENT_PATH = (
+    BASE_DIR / "data" / "processed" / "listing_sentiment_summary.csv"
+)
 
 
 # -----------------------------------
@@ -44,9 +62,11 @@ LISTING_SENTIMENT_PATH = BASE_DIR / "data" / "processed" / "listing_sentiment_su
 # -----------------------------------
 
 try:
+
     apriori_model = joblib.load(APRIORI_MODEL_PATH)
 
 except FileNotFoundError as error:
+
     raise RuntimeError(
         f"Apriori model not found: {error.filename}"
     )
@@ -57,9 +77,11 @@ except FileNotFoundError as error:
 # -----------------------------------
 
 try:
+
     review_nlp_model = joblib.load(REVIEW_NLP_MODEL_PATH)
 
 except FileNotFoundError as error:
+
     raise RuntimeError(
         f"Review NLP model not found: {error.filename}"
     )
@@ -72,9 +94,11 @@ except FileNotFoundError as error:
 def load_listings():
 
     try:
+
         df = pd.read_csv(DATA_PATH)
 
         if "price" in df.columns:
+
             df["price"] = (
                 df["price"]
                 .astype(str)
@@ -90,6 +114,7 @@ def load_listings():
         return df
 
     except FileNotFoundError:
+
         raise HTTPException(
             status_code=404,
             detail=f"Dataset not found: {DATA_PATH}"
@@ -97,7 +122,7 @@ def load_listings():
 
 
 # -----------------------------------
-# 1. MARKET OVERVIEW
+# 1. MARKET OVERVIEW API
 # -----------------------------------
 
 @router.get("/overview")
@@ -115,12 +140,14 @@ def market_overview():
 
     average_price = (
         float(price_data.mean())
-        if not price_data.empty else 0
+        if not price_data.empty
+        else 0
     )
 
     median_price = (
         float(price_data.median())
-        if not price_data.empty else 0
+        if not price_data.empty
+        else 0
     )
 
     average_rating = (
@@ -145,7 +172,7 @@ def market_overview():
 
 
 # -----------------------------------
-# 2. NEIGHBOURHOOD ANALYTICS
+# 2. NEIGHBOURHOOD ANALYTICS API
 # -----------------------------------
 
 @router.get("/neighbourhoods")
@@ -158,7 +185,11 @@ def neighbourhood_analytics():
         "price"
     ]
 
-    if not all(col in df.columns for col in required_columns):
+    if not all(
+        col in df.columns
+        for col in required_columns
+    ):
+
         raise HTTPException(
             status_code=400,
             detail="Required neighbourhood or price columns are missing"
@@ -172,11 +203,13 @@ def neighbourhood_analytics():
         .head(20)
     )
 
-    result = result.rename(columns={
-        "count": "property_count",
-        "mean": "average_price",
-        "median": "median_price"
-    })
+    result = result.rename(
+        columns={
+            "count": "property_count",
+            "mean": "average_price",
+            "median": "median_price"
+        }
+    )
 
     result = result.fillna(0)
 
@@ -184,7 +217,7 @@ def neighbourhood_analytics():
 
 
 # -----------------------------------
-# 3. ROOM TYPE ANALYTICS
+# 3. ROOM TYPE ANALYTICS API
 # -----------------------------------
 
 @router.get("/room-types")
@@ -193,6 +226,7 @@ def room_type_analytics():
     df = load_listings()
 
     if "room_type" not in df.columns:
+
         raise HTTPException(
             status_code=400,
             detail="room_type column is missing"
@@ -223,6 +257,7 @@ def room_type_analytics():
 def convert_amenities(value):
 
     if isinstance(value, str):
+
         return sorted(
             item.strip()
             for item in value.split(",")
@@ -239,8 +274,12 @@ def format_itemsets(data, limit=10):
     for _, row in data.head(limit).iterrows():
 
         results.append({
-            "amenities": convert_amenities(row["itemsets"]),
-            "support": round(float(row["support"]), 4)
+            "amenities": convert_amenities(
+                row["itemsets"]
+            ),
+            "support": round(
+                float(row["support"]), 4
+            )
         })
 
     return results
@@ -257,11 +296,21 @@ def format_rules(data, limit=10):
     for _, row in data.head(limit).iterrows():
 
         results.append({
-            "antecedents": convert_amenities(row["antecedents"]),
-            "consequents": convert_amenities(row["consequents"]),
-            "support": round(float(row["support"]), 4),
-            "confidence": round(float(row["confidence"]), 4),
-            "lift": round(float(row["lift"]), 4)
+            "antecedents": convert_amenities(
+                row["antecedents"]
+            ),
+            "consequents": convert_amenities(
+                row["consequents"]
+            ),
+            "support": round(
+                float(row["support"]), 4
+            ),
+            "confidence": round(
+                float(row["confidence"]), 4
+            ),
+            "lift": round(
+                float(row["lift"]), 4
+            )
         })
 
     return results
@@ -277,7 +326,9 @@ def get_amenity_analysis():
     try:
 
         return {
-            "top_amenities": apriori_model["top_amenities"][:10],
+            "top_amenities": (
+                apriori_model["top_amenities"][:10]
+            ),
 
             "frequent_itemsets": format_itemsets(
                 apriori_model["frequent_itemsets"]
@@ -310,39 +361,53 @@ def review_nlp_analytics():
     try:
 
         # Load processed review datasets
-        sentiment_df = pd.read_csv(REVIEW_SENTIMENT_PATH)
-
         distribution_df = pd.read_csv(
             SENTIMENT_DISTRIBUTION_PATH
         )
 
-        topics_df = pd.read_csv(REVIEW_TOPICS_PATH)
+        topics_df = pd.read_csv(
+            REVIEW_TOPICS_PATH
+        )
 
-        words_df = pd.read_csv(COMMON_WORDS_PATH)
+        words_df = pd.read_csv(
+            COMMON_WORDS_PATH
+        )
 
-        listing_df = pd.read_csv(LISTING_SENTIMENT_PATH)
+        listing_df = pd.read_csv(
+            LISTING_SENTIMENT_PATH
+        )
 
         # Validate required columns
-        if "sentiment" not in sentiment_df.columns:
+        required_columns = [
+            "sentiment",
+            "review_count",
+            "percentage"
+        ]
+
+        if not all(
+            column in distribution_df.columns
+            for column in required_columns
+        ):
+
             raise ValueError(
-                "sentiment column is missing from review dataset"
+                "Required sentiment distribution columns are missing"
             )
 
-        # Total reviews
-        total_reviews = int(len(sentiment_df))
-
-        # Sentiment counts
+        # Total reviews and sentiment counts
         sentiment_counts = {
-            str(key): int(value)
-            for key, value in sentiment_df["sentiment"]
-            .value_counts()
-            .items()
+            str(row["sentiment"]): int(row["review_count"])
+            for _, row in distribution_df.iterrows()
         }
+
+        total_reviews = sum(
+            sentiment_counts.values()
+        )
 
         # Sentiment distribution
         sentiment_distribution = (
-            distribution_df
-            .to_dict(orient="records")
+            distribution_df.to_dict(
+                orient="records"
+            )
         )
 
         # LDA topics
