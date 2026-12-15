@@ -1488,7 +1488,7 @@ if (!responseText) {
             <p>Seattle Property Analytics Dashboard</p>
           </div>
 
-          <span className="dashboard-tag">ML Platform</span>
+          {/* <span className="dashboard-tag">ML Platform</span> */}
         </header>
 
         <div className="dashboard-content">
