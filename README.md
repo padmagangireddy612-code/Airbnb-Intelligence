@@ -255,7 +255,7 @@ MLflow is used to track machine learning experiments, model parameters, evaluati
 Start the MLflow UI:
 
 ```bash
-mlflow ui --port 5000
+python -m mlflow ui --host 127.0.0.1 --port 5000
 ```
 
 Open the dashboard:
