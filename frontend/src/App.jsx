@@ -1459,6 +1459,8 @@ if (!responseText) {
       <aside className="sidebar">
         <div className="sidebar-brand">
           <h2>Airbnb Intelligence</h2>
+
+          
           <p>Seattle Analytics</p>
         </div>
 
