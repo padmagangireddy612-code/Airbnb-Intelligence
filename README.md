@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-The Airbnb Property & Market Intelligence Platform is a data science and machine learning project designed to analyze Airbnb listings, understand market trends, and generate intelligent property insights.
+The Airbnb Property & Market Intelligence Platform is an end-to-end Data Science and Machine Learning project designed to analyze Airbnb listings, understand market trends, and generate useful property insights.
 
 The platform provides interactive analytics dashboards, machine learning predictions, property clustering, amenity association analysis, and guest review sentiment analysis.
 
@@ -10,9 +10,9 @@ The platform provides interactive analytics dashboards, machine learning predict
 
 - Analyze Airbnb property and pricing trends.
 - Identify high-value neighbourhoods.
-- Predict property prices.
+- Predict estimated property prices.
 - Classify Superhost status.
-- Segment properties using clustering.
+- Segment properties using clustering techniques.
 - Discover relationships between property amenities.
 - Analyze guest reviews and sentiment.
 
@@ -23,7 +23,6 @@ The platform provides interactive analytics dashboards, machine learning predict
 | Programming | Python, JavaScript |
 | Data Analysis | Pandas, NumPy |
 | Machine Learning | Scikit-learn |
-| Data Visualization | React |
 | Backend | FastAPI |
 | Frontend | React, Vite |
 | NLP | NLTK, TF-IDF, LDA, VADER |
@@ -36,7 +35,9 @@ The platform provides interactive analytics dashboards, machine learning predict
 
 ## 4. Dataset Information
 
-Dataset: Seattle Airbnb Inside Airbnb
+**Dataset:** Seattle Airbnb – Inside Airbnb
+
+The project uses listings, calendar, and reviews datasets.
 
 | Dataset | Rows | Columns |
 |---|---:|---:|
@@ -44,32 +45,66 @@ Dataset: Seattle Airbnb Inside Airbnb
 | Calendar | 2,794,810 | 5 |
 | Reviews | 636,496 | 6 |
 
+**Dataset Source:** [Inside Airbnb – Get the Data](https://insideairbnb.com/get-the-data/)
+
 ## 5. Machine Learning Modules
 
 ### Price Prediction
-- Algorithm: Random Forest Regression
+- Algorithm: Random Forest Regression.
 - Predicts estimated nightly property prices.
 
 ### Superhost Classification
-- Algorithms: Logistic Regression and Random Forest
+- Algorithms: Logistic Regression and Random Forest.
 - Predicts whether a host is likely to be a Superhost.
 
 ### Property Clustering
-- Algorithms: KMeans and Hierarchical Clustering
+- Algorithms: KMeans and Hierarchical Clustering.
 - PCA for dimensionality reduction.
-- Identifies property segments.
+- Identifies different property segments.
 
 ### Amenity Analysis
-- Algorithm: Apriori Association Rule Mining
-- Identifies frequently occurring amenity combinations.
+- Algorithm: Apriori Association Rule Mining.
+- Identifies frequently occurring amenity combinations and association rules.
 
 ### Guest Review Analysis
-- TF-IDF
-- CountVectorizer
-- LDA Topic Modeling
-- VADER Sentiment Analysis
+- TF-IDF.
+- CountVectorizer.
+- LDA Topic Modeling.
+- VADER Sentiment Analysis.
 
-## 6. Dashboard Features
+## 6. Model Evaluation Results
+
+### Price Prediction – Random Forest Regression
+
+| Metric | Value |
+|---|---:|
+| MAE | 83.4569 |
+| RMSE | 366.7562 |
+| R² Score | 0.1761 |
+
+### Superhost Classification
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 0.7448 | 0.8198 |
+| ROC-AUC | 0.8135 | 0.9013 |
+
+Random Forest achieved better classification performance than Logistic Regression based on the evaluated accuracy and ROC-AUC scores.
+
+### Property Clustering
+
+| Metric | Result |
+|---|---:|
+| Number of Clusters | 2 |
+| KMeans Silhouette Score | 0.1649 |
+| Hierarchical Silhouette Score | 0.2724 |
+| PCA Explained Variance | 0.4642 |
+
+*Note: These clustering values are from the notebook evaluation results.*
+
+## 7. Dashboard Features
+
+The React dashboard includes eight modules:
 
 1. Market Overview
 2. Neighbourhood Analytics
@@ -79,16 +114,6 @@ Dataset: Seattle Airbnb Inside Airbnb
 6. Property Clustering
 7. Amenities Analysis
 8. Guest Review Analysis
-
-## 7. Market Overview Results
-
-| Metric | Value |
-|---|---:|
-| Total Properties | 7,657 |
-| Average Price | $276.99 |
-| Median Price | $225 |
-| Average Rating | 4.81 |
-| Neighbourhoods | 87 |
 
 ## 8. Project Architecture
 
@@ -111,8 +136,15 @@ Airbnb-Intelligence/
 
 ## 9. Run the Backend
 
+Install the required Python packages:
+
 ```bash
 pip install -r requirements.txt
+```
+
+Start the FastAPI backend:
+
+```bash
 uvicorn api.main:app --reload --port 8000
 ```
 
@@ -122,21 +154,33 @@ http://127.0.0.1:8000/docs
 
 ## 10. Run the Frontend
 
+Navigate to the frontend directory:
+
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the React development server:
+
+```bash
 npm run dev
 ```
 
 ## 11. Run Using Docker
 
-Build Docker image:
+Build the Docker image:
 
 ```bash
 docker build -t airbnb-intelligence .
 ```
 
-Run container:
+Run the Docker container:
 
 ```bash
 docker run -d --name airbnb-container -p 8000:8000 airbnb-intelligence
@@ -150,31 +194,41 @@ docker ps
 
 ## 12. MLflow Tracking
 
-MLflow is used to track machine learning experiments, model parameters, and evaluation metrics.
+MLflow is used to track machine learning experiments, model parameters, evaluation metrics, and experiment runs.
 
-Start MLflow UI:
+Start the MLflow UI:
 
 ```bash
 mlflow ui --port 5000
 ```
 
-Open:
+Open the dashboard:
 
 http://127.0.0.1:5000
+
+The project tracks experiments for:
+- Airbnb Price Prediction.
+- Airbnb Superhost Classification.
+- Airbnb Property Clustering.
 
 ## 13. CI/CD
 
 GitHub Actions is used to automate project testing and continuous integration.
 
+The workflow helps verify code changes and identify errors during the development process.
+
 ## 14. Deployment
 
-**GitHub Repository:**  
+**GitHub Repository:**
+
 https://github.com/padmagangireddy612-code/Airbnb-Intelligence
 
-**Frontend:**  
+**Frontend Deployment:**
+
 https://airbnb-intelligence-1.onrender.com
 
-**Backend:**  
+**Backend Deployment:**
+
 https://airbnb-intelligence.onrender.com
 
 ## 15. Project Status
@@ -191,6 +245,13 @@ https://airbnb-intelligence.onrender.com
 - [x] GitHub Actions Verification
 - [x] Render Deployment
 
+## 16. Limitations
+
+- Price predictions are estimates and may differ from actual listing prices.
+- Model performance depends on the available dataset and selected features.
+- Association rules identify relationships between amenities but do not establish causation.
+- The analysis is based on the selected Seattle Airbnb dataset snapshot and may not represent the entire Airbnb market.
+
 ---
 
-**Developed as an end-to-end Data Science and Machine Learning project.**
+**Developed as an End-to-End Data Science and Machine Learning Project.**
