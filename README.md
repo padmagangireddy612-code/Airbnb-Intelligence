@@ -39,7 +39,7 @@ The platform provides interactive analytics dashboards, machine learning predict
 
 The project uses listings, calendar, and reviews datasets.
 
-| Dataset | Rows | Columns |
+| Dataset | Original Rows | Columns |
 |---|---:|---:|
 | Listings | 7,657 | 90 |
 | Calendar | 2,794,810 | 5 |
@@ -47,26 +47,33 @@ The project uses listings, calendar, and reviews datasets.
 
 **Dataset Source:** [Inside Airbnb – Get the Data](https://insideairbnb.com/get-the-data/)
 
+**Data Cleaning Note:** The original reviews dataset contained 636,496 rows. After duplicate removal, 632,933 unique reviews remained.
+
 ## 5. Machine Learning Modules
 
 ### Price Prediction
+
 - Algorithm: Random Forest Regression.
 - Predicts estimated nightly property prices.
 
 ### Superhost Classification
+
 - Algorithms: Logistic Regression and Random Forest.
 - Predicts whether a host is likely to be a Superhost.
 
 ### Property Clustering
+
 - Algorithms: KMeans and Hierarchical Clustering.
 - PCA for dimensionality reduction.
 - Identifies different property segments.
 
 ### Amenity Analysis
+
 - Algorithm: Apriori Association Rule Mining.
 - Identifies frequently occurring amenity combinations and association rules.
 
 ### Guest Review Analysis
+
 - TF-IDF.
 - CountVectorizer.
 - LDA Topic Modeling.
@@ -102,18 +109,17 @@ Random Forest achieved better classification performance than Logistic Regressio
 
 *Note: These clustering values are from the notebook evaluation results.*
 
-## 7. Dashboard Features
+## 7. Exploratory Data Analysis – Business Insights
 
-The React dashboard includes eight modules:
+The exploratory data analysis of Seattle Airbnb listings revealed the following business insights:
 
-1. Market Overview
-2. Neighbourhood Analytics
-3. Room Type Analytics
-4. Price Prediction
-5. Superhost Prediction
-6. Property Clustering
-7. Amenities Analysis
-8. Guest Review Analysis
+1. **Room Type:** Entire home/apt is the most common room type in the dataset.
+2. **Popular Neighbourhood:** Belltown has the highest number of Airbnb listings.
+3. **Average Price:** The average nightly listing price is $276.99.
+4. **Property Capacity:** The average property accommodates approximately 4.14 guests.
+5. **Superhost Listings:** 4,149 listings belong to Superhosts.
+
+These insights help understand property distribution, pricing patterns, guest capacity, and host performance in the Seattle Airbnb market.
 
 ## 8. Project Architecture
 
@@ -207,6 +213,7 @@ Open the dashboard:
 http://127.0.0.1:5000
 
 The project tracks experiments for:
+
 - Airbnb Price Prediction.
 - Airbnb Superhost Classification.
 - Airbnb Property Clustering.
