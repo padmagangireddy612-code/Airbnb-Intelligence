@@ -284,7 +284,7 @@ useEffect(() => {
       setNeighbourhoodError("");
 
       try {
-        const response = await fetch(`${API_URL}/api/market/neighbourhoods`)
+        const response = await fetch(`${API_URL}/market/neighbourhoods`)
 
         if (!response.ok) {
           throw new Error("Unable to load neighbourhood data");
