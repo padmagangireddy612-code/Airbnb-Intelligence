@@ -311,7 +311,7 @@ useEffect(() => {
       setRoomTypeError("");
 
       try {
-        const response = await fetch(`${API_URL}/api/market/room-types`);
+        const response = await fetch(`${API_URL}/market/reviews`);
 
         if (!response.ok) {
           throw new Error("Unable to load room type data");
@@ -327,7 +327,7 @@ useEffect(() => {
     };
 
     fetchRoomTypes();
-  }, [activePage, roomTypes]);
+  }, [activePage]);
 
   // Fetch review data
   useEffect(() => {
@@ -338,7 +338,7 @@ useEffect(() => {
       setReviewError("");
 
       try {
-        const response = await fetch(`${API_URL}/api/market/reviews`);
+       const response = await fetch(`${API_URL}/market/reviews`);
 
         if (!response.ok) {
           throw new Error("Unable to load review analysis");
@@ -469,7 +469,7 @@ const fetchAmenities = async () => {
   setAmenitiesError("");
 
   try {
-    const response = await fetch(`${API_URL}/api/market/amenities`)
+   const response = await fetch(`${API_URL}/market/amenities`);
 
     if (!response.ok) {
       throw new Error("Failed to load amenities data");
