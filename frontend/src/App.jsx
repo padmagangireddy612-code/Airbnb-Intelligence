@@ -311,7 +311,7 @@ useEffect(() => {
       setRoomTypeError("");
 
       try {
-        const response = await fetch(`${API_URL}/market/reviews`);
+        const response = await fetch(`${API_URL}/market/room-types`);
 
         if (!response.ok) {
           throw new Error("Unable to load room type data");
@@ -338,7 +338,7 @@ useEffect(() => {
       setReviewError("");
 
       try {
-       const response = await fetch(`${API_URL}/market/reviews`);
+       const response = await fetch(`${API_URL}/market/room-types`);
 
         if (!response.ok) {
           throw new Error("Unable to load review analysis");
