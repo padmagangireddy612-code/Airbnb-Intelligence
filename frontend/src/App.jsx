@@ -338,7 +338,7 @@ useEffect(() => {
       setReviewError("");
 
       try {
-       const response = await fetch(`${API_URL}/market/room-types`);
+       const response = await fetch(`${API_URL}/market/reviews`);
 
         if (!response.ok) {
           throw new Error("Unable to load review analysis");
