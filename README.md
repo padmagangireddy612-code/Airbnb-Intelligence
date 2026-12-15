@@ -121,7 +121,57 @@ The exploratory data analysis of Seattle Airbnb listings revealed the following 
 
 These insights help understand property distribution, pricing patterns, guest capacity, and host performance in the Seattle Airbnb market.
 
-## 8. Project Architecture
+## 8. Amenity Association Rule Analysis – Business Insights
+
+The Apriori Association Rule Mining algorithm was used to identify relationships between Airbnb property amenities.
+
+### Analysis Summary
+
+| Metric | Result |
+|---|---:|
+| Total Properties | 7,657 |
+| Properties with Amenities | 7,653 |
+| Unique Amenities | 3,595 |
+| Selected Top Amenities | 40 |
+| Frequent Itemsets | 10,700 |
+| Association Rules | 60,218 |
+| Strong Association Rules | 46,187 |
+
+### Top Amenities
+
+The most frequently occurring amenities include:
+
+- Smoke Alarm
+- Carbon Monoxide Alarm
+- Hot Water
+- Wi-Fi
+- Kitchen
+- Hair Dryer
+- Hangers
+- Microwave
+- Dishes and Silverware
+- Bed Linens
+
+### Top Association Rules
+
+| Antecedents | Consequents | Support | Confidence | Lift |
+|---|---|---:|---:|---:|
+| Body Soap, Coffee | Conditioner | 37.58% | 92.06% | 1.659 |
+| Body Soap, Shower Gel | Conditioner | 36.46% | 91.99% | 1.658 |
+| Bathtub, Conditioner | Body Soap | 31.31% | 89.64% | 1.655 |
+| Conditioner, Extra Pillows and Blankets | Body Soap | 36.63% | 89.10% | 1.645 |
+| Body Soap, Wine Glasses | Conditioner | 37.18% | 91.24% | 1.645 |
+
+### Business Insights
+
+1. **Amenity Combinations:** Personal care amenities such as body soap, conditioner, and shower gel frequently occur together.
+2. **Guest Convenience:** Coffee-related amenities are associated with other bathroom and personal care amenities.
+3. **Property Preparation:** Hosts can use these patterns to understand commonly occurring amenity combinations.
+4. **Amenity Planning:** Association rules can help property owners identify amenities that are frequently provided together.
+
+*Note: Association rules identify relationships between amenities. They do not establish cause-and-effect relationships.*
+
+## 9. Project Architecture
 
 ```text
 Airbnb-Intelligence/
@@ -140,7 +190,7 @@ Airbnb-Intelligence/
 └── README.md
 ```
 
-## 9. Run the Backend
+## 10. Run the Backend
 
 Install the required Python packages:
 
@@ -158,7 +208,7 @@ API Documentation:
 
 http://127.0.0.1:8000/docs
 
-## 10. Run the Frontend
+## 11. Run the Frontend
 
 Navigate to the frontend directory:
 
@@ -178,7 +228,7 @@ Start the React development server:
 npm run dev
 ```
 
-## 11. Run Using Docker
+## 12. Run Using Docker
 
 Build the Docker image:
 
@@ -198,7 +248,7 @@ Check running containers:
 docker ps
 ```
 
-## 12. MLflow Tracking
+## 13. MLflow Tracking
 
 MLflow is used to track machine learning experiments, model parameters, evaluation metrics, and experiment runs.
 
@@ -218,13 +268,13 @@ The project tracks experiments for:
 - Airbnb Superhost Classification.
 - Airbnb Property Clustering.
 
-## 13. CI/CD
+## 14. CI/CD
 
 GitHub Actions is used to automate project testing and continuous integration.
 
 The workflow helps verify code changes and identify errors during the development process.
 
-## 14. Deployment
+## 15. Deployment
 
 **GitHub Repository:**
 
@@ -238,7 +288,7 @@ https://airbnb-intelligence-1.onrender.com
 
 https://airbnb-intelligence.onrender.com
 
-## 15. Project Status
+## 16. Project Status
 
 - [x] Data collection and preprocessing
 - [x] Exploratory Data Analysis
@@ -252,7 +302,7 @@ https://airbnb-intelligence.onrender.com
 - [x] GitHub Actions Verification
 - [x] Render Deployment
 
-## 16. Limitations
+## 17. Limitations
 
 - Price predictions are estimates and may differ from actual listing prices.
 - Model performance depends on the available dataset and selected features.
